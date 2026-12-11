@@ -150,23 +150,23 @@ Expected output when authenticated:
 After loading the extension, select a Cursor model with the `/model` command:
 
 ```
-/model cursor/auto
-/model cursor/sonnet-4.6-thinking
-/model cursor/gpt-5.2
-/model cursor/gemini-3-pro
+/model cursor/default
+/model cursor/claude-sonnet-5-5
+/model cursor/gpt-5.4
+/model cursor/gemini-4-carbon
 ```
 
 You can also specify the model on the command line:
 
 ```bash
-pi -e npm:@netandreus/pi-cursor-provider --provider cursor --model auto
+pi -e npm:@netandreus/pi-cursor-provider --provider cursor --model default
 ```
 
 Or pipe a prompt non-interactively:
 
 ```bash
 echo "Explain the main function in this file" | \
-  pi -e npm:@netandreus/pi-cursor-provider --provider cursor --model sonnet-4.6
+  pi -e npm:@netandreus/pi-cursor-provider --provider cursor --model claude-sonnet-5-5
 ```
 
 ---
@@ -187,37 +187,72 @@ agent models
 
 Models whose id contains `-thinking`, `-high`, `-xhigh`, or `-max-high` are marked as reasoning models in Pi. All other metadata (contextWindow, maxTokens) is derived from the static lookup table or set to safe defaults (200k context / 32k max tokens) for models not in the table.
 
-When you use a **canonical ID** (e.g. `claude-sonnet-4-5`), the provider can send the thinking variant to the CLI when Pi’s reasoning level is enabled.
+When Pi sets a reasoning level, the provider passes `--reasoning-effort` to the CLI for models that support it.
 
 ### Model reference table
 
 Subset of models supported by the provider. Use the **Canonical ID** with `/model cursor/<id>`. The full list is discoverable via `agent models`.
 
-| Canonical ID | CLI model ID | Name | Reasoning |
+| Canonical ID | CLI model ID | Name | R| Canonical ID | CLI model ID | Name | Reasoning |
 |---|---|---|---|
-| `auto` | `auto` | Auto | — |
-| `claude-sonnet-4-5` | `sonnet-4.5`, `sonnet-4.5-thinking` | Claude 4.5 Sonnet | yes (thinking variant) |
-| `claude-sonnet-4-6` | `sonnet-4.6`, `sonnet-4.6-thinking` | Claude 4.6 Sonnet | yes (thinking variant) |
-| `claude-opus-4-5` | `opus-4.5`, `opus-4.5-thinking` | Claude 4.5 Opus | yes (thinking variant) |
-| `claude-opus-4-6` | `opus-4.6`, `opus-4.6-thinking` | Claude 4.6 Opus | yes (thinking variant) |
-| `gpt-5.2` | `gpt-5.2`, `gpt-5.2-high` | GPT-5.2 | yes (high variant) |
-| `gpt-5.2-codex` | `gpt-5.2-codex`, `-low`, `-high`, `-xhigh` | GPT-5.2 Codex | yes (level variants) |
-| `gpt-5.2-codex-fast` | `gpt-5.2-codex-fast`, `-low-fast`, … | GPT-5.2 Codex Fast | yes (level variants) |
-| `gpt-5.3-codex` | `gpt-5.3-codex`, `-low`, `-high`, `-xhigh` | GPT-5.3 Codex | yes (level variants) |
-| `gpt-5.3-codex-fast` | `gpt-5.3-codex-fast`, … | GPT-5.3 Codex Fast | yes (level variants) |
-| `gpt-5.1` | `gpt-5.1-high` | GPT-5.1 High | yes |
-| `gpt-5.1-codex-max` | `gpt-5.1-codex-max`, `-max-high` | GPT-5.1 Codex Max | yes |
-| `gemini-3-pro-preview` | `gemini-3-pro` | Gemini 3 Pro | — |
-| `gemini-3-flash-preview` | `gemini-3-flash` | Gemini 3 Flash | — |
-| `grok-code-fast-1` | `grok` | Grok | — |
-| `composer-1.5` | `composer-1.5` | Composer 1.5 | — |
-| `composer-1` | `composer-1` | Composer 1 | — |
-
----
-
-## Configuration
-
-| Environment variable | Default | Description |
+| `default` | `default` | Default | — |
+| `composer-2.5` | `composer-2.5` | Composer 2.5 | — |
+| `claude-opus-5-5` | `claude-opus-5-5` | Claude Opus 5.5 | yes |
+| `claude-opus-5` | `claude-opus-5` | Claude Opus 5 | yes |
+| `claude-opus-4-8` | `claude-opus-4-8` | Claude Opus 4.8 | yes |
+| `claude-opus-4-7` | `claude-opus-4-7` | Claude Opus 4.7 | yes |
+| `claude-opus-4-6` | `claude-opus-4-6` | Claude Opus 4.6 | yes |
+| `claude-opus-4-5` | `claude-opus-4-5` | Claude Opus 4.5 | yes |
+| `claude-sonnet-5-5` | `claude-sonnet-5-5` | Claude Sonnet 5.5 | yes |
+| `claude-sonnet-5` | `claude-sonnet-5` | Claude Sonnet 5 | yes |
+| `claude-sonnet-4-6` | `claude-sonnet-4-6` | Claude Sonnet 4.6 | yes |
+| `claude-sonnet-4-5` | `claude-sonnet-4-5` | Claude Sonnet 4.5 | yes |
+| `claude-sonnet-4` | `claude-sonnet-4` | Claude Sonnet 4 | — |
+| `claude-haiku-5-5` | `claude-haiku-5-5` | Claude Haiku 5.5 | — |
+| `claude-haiku-4-5` | `claude-haiku-4-5` | Claude Haiku 4.5 | — |
+| `claude-fable-5-2` | `claude-fable-5-2` | Claude Fable 5.2 | yes |
+| `claude-fable-5-1` | `claude-fable-5-1` | Claude Fable 5.1 | yes |
+| `claude-fable-5` | `claude-fable-5` | Claude Fable 5 | yes |
+| `gpt-6.2-sol` | `gpt-6.2-sol` | GPT-6.2 Sol | yes |
+| `gpt-6.1-sol` | `gpt-6.1-sol` | GPT-6.1 Sol | yes |
+| `gpt-6-sol` | `gpt-6-sol` | GPT-6 Sol | yes |
+| `gpt-6.2-astra` | `gpt-6.2-astra` | GPT-6.2 Astra | yes |
+| `gpt-6-astra` | `gpt-6-astra` | GPT-6 Astra | yes |
+| `gpt-6.1-terra` | `gpt-6.1-terra` | GPT-6.1 Terra | yes |
+| `gpt-6-luna` | `gpt-6-luna` | GPT-6 Luna | yes |
+| `gpt-5.6-sol` | `gpt-5.6-sol` | GPT-5.6 Sol | yes |
+| `gpt-5.6-terra` | `gpt-5.6-terra` | GPT-5.6 Terra | yes |
+| `gpt-5.6-luna` | `gpt-5.6-luna` | GPT-5.6 Luna | yes |
+| `gpt-5.5` | `gpt-5.5` | GPT-5.5 | yes |
+| `gpt-5.4` | `gpt-5.4` | GPT-5.4 | yes |
+| `gpt-5.4-mini` | `gpt-5.4-mini` | GPT-5.4 Mini | — |
+| `gpt-5.4-nano` | `gpt-5.4-nano` | GPT-5.4 Nano | — |
+| `gpt-5.3-codex` | `gpt-5.3-codex` | GPT-5.3 Codex | yes |
+| `gpt-5.2` | `gpt-5.2` | GPT-5.2 | yes |
+| `gpt-5.1` | `gpt-5.1` | GPT-5.1 | yes |
+| `gpt-5-mini` | `gpt-5-mini` | GPT-5 Mini | — |
+| `gemini-4-neon` | `gemini-4-neon` | Gemini 4 Neon | — |
+| `gemini-4-carbon` | `gemini-4-carbon` | Gemini 4 Carbon | — |
+| `gemini-4-hydrogen` | `gemini-4-hydrogen` | Gemini 4 Hydrogen | — |
+| `gemini-4-argon` | `gemini-4-argon` | Gemini 4 Argon | — |
+| `gemini-3.8-flash` | `gemini-3.8-flash` | Gemini 3.8 Flash | — |
+| `gemini-3.1-pro` | `gemini-3.1-pro` | Gemini 3.1 Pro | — |
+| `gemini-3.5-flash` | `gemini-3.5-flash` | Gemini 3.5 Flash | — |
+| `gemini-3-flash` | `gemini-3-flash` | Gemini 3 Flash | — |
+| `gemini-2.5-flash` | `gemini-2.5-flash` | Gemini 2.5 Flash | — |
+| `grok-4.7` | `grok-4.7` | Grok 4.7 | — |
+| `grok-4.6` | `grok-4.6` | Grok 4.6 | — |
+| `grok-4.5` | `grok-4.5` | Grok 4.5 | — |
+| `muse-spark-1.3` | `muse-spark-1.3` | Muse Spark 1.3 | — |
+| `muse-wonder-1.0` | `muse-wonder-1.0` | Muse Wonder 1.0 | — |
+| `muse-ember-1.1` | `muse-ember-1.1` | Muse Ember 1.1 | — |
+| `kimi-k3` | `kimi-k3` | Kimi K3 | — |
+| `kimi-k2.7-code` | `kimi-k2.7-code` | Kimi K2.7 Code | — |
+| `glm-5.2` | `glm-5.2` | GLM 5.2 | — |
+| `glm-5p3` | `glm-5p3` | GLM 5P3 | — |
+| `glm-5p3-flash` | `glm-5p3-flash` | GLM 5P3 Flash | — |
+| `deepseek-v41-flash-1017` | `deepseek-v41-flash-1017` | DeepSeek V41 Flash 1017 | — |
+riable | Default | Description |
 |---|---|---|
 | `CURSOR_AGENT_PATH` | `agent` | Full path to the Cursor Agent CLI binary. |
 | `AGENT_PATH` | `agent` | Fallback if `CURSOR_AGENT_PATH` is not set. |
@@ -228,7 +263,7 @@ Example:
 
 ```bash
 export CURSOR_AGENT_PATH=$HOME/.local/bin/agent
-pi -e npm:@netandreus/pi-cursor-provider --provider cursor --model auto
+pi -e npm:@netandreus/pi-cursor-provider --provider cursor --model default
 ```
 
 ---
