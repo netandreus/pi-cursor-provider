@@ -9,7 +9,7 @@
  *
  * Usage:
  *   pi install npm:@netandreus/pi-cursor-provider
- *   # Then /model cursor/<model-id>, e.g. /model cursor/sonnet-4.5-thinking
+ *   # Then /model cursor/<model-id>, e.g. /model cursor/claude-sonnet-5-5
  *
  * Configuration env vars:
  *   CURSOR_AGENT_PATH   Path to the Cursor Agent CLI binary (default: "agent")
@@ -50,52 +50,77 @@ interface CursorModelDef {
  * Static fallback list. Used when `agent models` fails or times out, and as
  * an attribute lookup table for models discovered dynamically.
  *
- * Source: `agent models` output (Cursor Agent CLI v2026.02.13-41ac335).
+ * Source: `agent models` output (Cursor / unified Agent CLI, 2026-12-11).
  */
 const STATIC_MODELS: CursorModelDef[] = [
-  // Auto
-  { id: "auto", name: "Auto", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  // Default / Auto
+  { id: "default", name: "Default", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
   // Composer
-  { id: "composer-1.5", name: "Composer 1.5", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "composer-1", name: "Composer 1", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "composer-2.5", name: "Composer 2.5", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
   // Claude Opus
-  { id: "opus-4.6-thinking", name: "Claude 4.6 Opus (Thinking)", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
-  { id: "opus-4.6", name: "Claude 4.6 Opus", reasoning: false, contextWindow: 200000, maxTokens: 32000 },
-  { id: "opus-4.5-thinking", name: "Claude 4.5 Opus (Thinking)", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
-  { id: "opus-4.5", name: "Claude 4.5 Opus", reasoning: false, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-opus-5-5", name: "Claude Opus 5.5", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-opus-5", name: "Claude Opus 5", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-opus-4-8", name: "Claude Opus 4.8", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-opus-4-7", name: "Claude Opus 4.7", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-opus-4-6", name: "Claude Opus 4.6", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-opus-4-5", name: "Claude Opus 4.5", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
   // Claude Sonnet
-  { id: "sonnet-4.6-thinking", name: "Claude 4.6 Sonnet (Thinking)", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
-  { id: "sonnet-4.6", name: "Claude 4.6 Sonnet", reasoning: false, contextWindow: 200000, maxTokens: 32000 },
-  { id: "sonnet-4.5-thinking", name: "Claude 4.5 Sonnet (Thinking)", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
-  { id: "sonnet-4.5", name: "Claude 4.5 Sonnet", reasoning: false, contextWindow: 200000, maxTokens: 32000 },
-  // GPT-5 series
-  { id: "gpt-5.3-codex", name: "GPT-5.3 Codex", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.3-codex-low", name: "GPT-5.3 Codex Low", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.3-codex-high", name: "GPT-5.3 Codex High", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.3-codex-xhigh", name: "GPT-5.3 Codex Extra High", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.3-codex-fast", name: "GPT-5.3 Codex Fast", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.3-codex-low-fast", name: "GPT-5.3 Codex Low Fast", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.3-codex-high-fast", name: "GPT-5.3 Codex High Fast", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.3-codex-xhigh-fast", name: "GPT-5.3 Codex Extra High Fast", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2", name: "GPT-5.2", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2-high", name: "GPT-5.2 High", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2-codex", name: "GPT-5.2 Codex", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2-codex-high", name: "GPT-5.2 Codex High", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2-codex-low", name: "GPT-5.2 Codex Low", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2-codex-xhigh", name: "GPT-5.2 Codex Extra High", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2-codex-fast", name: "GPT-5.2 Codex Fast", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2-codex-high-fast", name: "GPT-5.2 Codex High Fast", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2-codex-low-fast", name: "GPT-5.2 Codex Low Fast", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.2-codex-xhigh-fast", name: "GPT-5.2 Codex Extra High Fast", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.1-high", name: "GPT-5.1 High", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.1-codex-max", name: "GPT-5.1 Codex Max", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.1-codex-max-high", name: "GPT-5.1 Codex Max High", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
-  { id: "gpt-5.1-codex-mini", name: "GPT-5.1 Codex Mini", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-sonnet-5", name: "Claude Sonnet 5", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-sonnet-4-6", name: "Claude Sonnet 4.6", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-sonnet-4", name: "Claude Sonnet 4", reasoning: false, contextWindow: 200000, maxTokens: 32000 },
+  // Claude Haiku
+  { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", reasoning: false, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-haiku-4-5", name: "Claude Haiku 4.5", reasoning: false, contextWindow: 200000, maxTokens: 32000 },
+  // Claude Fable
+  { id: "claude-fable-5-2", name: "Claude Fable 5.2", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-fable-5-1", name: "Claude Fable 5.1", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  { id: "claude-fable-5", name: "Claude Fable 5", reasoning: true, contextWindow: 200000, maxTokens: 32000 },
+  // GPT
+  { id: "gpt-6.2-sol", name: "GPT-6.2 Sol", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-6.1-sol", name: "GPT-6.1 Sol", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-6-sol", name: "GPT-6 Sol", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.6-sol", name: "GPT-5.6 Sol", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.5", name: "GPT-5.5", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-6.2-astra", name: "GPT-6.2 Astra", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-6-astra", name: "GPT-6 Astra", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-6.1-terra", name: "GPT-6.1 Terra", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.6-terra", name: "GPT-5.6 Terra", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.3-codex", name: "GPT-5.3 Codex", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.4", name: "GPT-5.4", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.2", name: "GPT-5.2", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-6-luna", name: "GPT-6 Luna", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.6-luna", name: "GPT-5.6 Luna", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.4-mini", name: "GPT-5.4 Mini", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.4-nano", name: "GPT-5.4 Nano", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5.1", name: "GPT-5.1", reasoning: true, contextWindow: 200000, maxTokens: 32768 },
+  { id: "gpt-5-mini", name: "GPT-5 Mini", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
   // Gemini
-  { id: "gemini-3-pro", name: "Gemini 3 Pro", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
+  { id: "gemini-4-neon", name: "Gemini 4 Neon", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
+  { id: "gemini-4-carbon", name: "Gemini 4 Carbon", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
+  { id: "gemini-4-hydrogen", name: "Gemini 4 Hydrogen", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
+  { id: "gemini-4-argon", name: "Gemini 4 Argon", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
+  { id: "gemini-3.8-flash", name: "Gemini 3.8 Flash", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
+  { id: "gemini-3.1-pro", name: "Gemini 3.1 Pro", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
   { id: "gemini-3-flash", name: "Gemini 3 Flash", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
+  { id: "gemini-3.5-flash", name: "Gemini 3.5 Flash", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
+  { id: "gemini-2.5-flash", name: "Gemini 2.5 Flash", reasoning: false, contextWindow: 1000000, maxTokens: 65536 },
   // Grok
-  { id: "grok", name: "Grok", reasoning: false, contextWindow: 131072, maxTokens: 32768 },
+  { id: "grok-4.7", name: "Grok 4.7", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "grok-4.6", name: "Grok 4.6", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "grok-4.5", name: "Grok 4.5", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  // Muse
+  { id: "muse-spark-1.3", name: "Muse Spark 1.3", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "muse-wonder-1.0", name: "Muse Wonder 1.0", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "muse-ember-1.1", name: "Muse Ember 1.1", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  // Other
+  { id: "kimi-k3", name: "Kimi K3", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "kimi-k2.7-code", name: "Kimi K2.7 Code", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "glm-5.2", name: "GLM 5.2", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "glm-5p3", name: "GLM 5P3", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "glm-5p3-flash", name: "GLM 5P3 Flash", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
+  { id: "deepseek-v41-flash-1017", name: "DeepSeek V41 Flash 1017", reasoning: false, contextWindow: 200000, maxTokens: 32768 },
 ];
 
 /** Fast lookup: static model id → definition */
@@ -104,9 +129,8 @@ const STATIC_MODELS_MAP = new Map<string, CursorModelDef>(
 );
 
 // ---------------------------------------------------------------------------
-// Canonical model ID mapping
-// Maps canonical IDs (e.g. claude-sonnet-4-5) to CLI model IDs. When Pi
-// provides a reasoning/thinking level, the corresponding variant is used.
+// Canonical model ID mapping and legacy CLI aliases
+// Current CLI ids are listed as-is. Legacy short ids resolve via CLI_ALIASES.
 // ---------------------------------------------------------------------------
 
 type ReasoningLevel = "minimal" | "low" | "medium" | "high" | "xhigh";
@@ -120,83 +144,34 @@ interface ModelVariants {
   xhigh?: string;
 }
 
-const MODEL_MAP: Record<string, ModelVariants> = {
-  "claude-sonnet-4-5": {
-    default: "sonnet-4.5",
-    minimal: "sonnet-4.5-thinking",
-    low: "sonnet-4.5-thinking",
-    medium: "sonnet-4.5-thinking",
-    high: "sonnet-4.5-thinking",
-    xhigh: "sonnet-4.5-thinking",
-  },
-  "claude-sonnet-4-6": {
-    default: "sonnet-4.6",
-    minimal: "sonnet-4.6-thinking",
-    low: "sonnet-4.6-thinking",
-    medium: "sonnet-4.6-thinking",
-    high: "sonnet-4.6-thinking",
-    xhigh: "sonnet-4.6-thinking",
-  },
-  "claude-opus-4-5": {
-    default: "opus-4.5",
-    minimal: "opus-4.5-thinking",
-    low: "opus-4.5-thinking",
-    medium: "opus-4.5-thinking",
-    high: "opus-4.5-thinking",
-    xhigh: "opus-4.5-thinking",
-  },
-  "claude-opus-4-6": {
-    default: "opus-4.6",
-    minimal: "opus-4.6-thinking",
-    low: "opus-4.6-thinking",
-    medium: "opus-4.6-thinking",
-    high: "opus-4.6-thinking",
-    xhigh: "opus-4.6-thinking",
-  },
-  "gpt-5.2": {
-    default: "gpt-5.2",
-    high: "gpt-5.2-high",
-    xhigh: "gpt-5.2-high",
-  },
-  "gpt-5.2-codex": {
-    default: "gpt-5.2-codex",
-    minimal: "gpt-5.2-codex-low",
-    low: "gpt-5.2-codex-low",
-    high: "gpt-5.2-codex-high",
-    xhigh: "gpt-5.2-codex-xhigh",
-  },
-  "gpt-5.2-codex-fast": {
-    default: "gpt-5.2-codex-fast",
-    minimal: "gpt-5.2-codex-low-fast",
-    low: "gpt-5.2-codex-low-fast",
-    high: "gpt-5.2-codex-high-fast",
-    xhigh: "gpt-5.2-codex-xhigh-fast",
-  },
-  "gpt-5.3-codex": {
-    default: "gpt-5.3-codex",
-    minimal: "gpt-5.3-codex-low",
-    low: "gpt-5.3-codex-low",
-    high: "gpt-5.3-codex-high",
-    xhigh: "gpt-5.3-codex-xhigh",
-  },
-  "gpt-5.3-codex-fast": {
-    default: "gpt-5.3-codex-fast",
-    minimal: "gpt-5.3-codex-low-fast",
-    low: "gpt-5.3-codex-low-fast",
-    high: "gpt-5.3-codex-high-fast",
-    xhigh: "gpt-5.3-codex-xhigh-fast",
-  },
-  "gpt-5.1": {
-    default: "gpt-5.1-high",
-  },
-  "gpt-5.1-codex-max": {
-    default: "gpt-5.1-codex-max",
-    high: "gpt-5.1-codex-max-high",
-    xhigh: "gpt-5.1-codex-max-high",
-  },
-  "gemini-3-pro-preview": { default: "gemini-3-pro" },
-  "gemini-3-flash-preview": { default: "gemini-3-flash" },
-  "grok-code-fast-1": { default: "grok" },
+/**
+ * Canonical families with reasoning-level variants.
+ * Current CLI model ids are already canonical; this map is empty unless a
+ * family exposes separate CLI ids per effort level again.
+ */
+const MODEL_MAP: Record<string, ModelVariants> = {};
+
+/**
+ * Legacy Pi / Cursor CLI ids → current CLI ids.
+ * Applied only when resolving a selected model for the CLI (not when listing).
+ */
+const CLI_ALIASES: Record<string, string> = {
+  auto: "default",
+  "composer-1": "composer-2.5",
+  "composer-1.5": "composer-2.5",
+  grok: "grok-4.7",
+  "grok-code-fast-1": "grok-4.7",
+  "gemini-3-pro": "gemini-3.1-pro",
+  "gemini-3-pro-preview": "gemini-3.1-pro",
+  "gemini-3-flash-preview": "gemini-3-flash",
+  "sonnet-4.5": "claude-sonnet-4-5",
+  "sonnet-4.5-thinking": "claude-sonnet-4-5",
+  "sonnet-4.6": "claude-sonnet-4-6",
+  "sonnet-4.6-thinking": "claude-sonnet-4-6",
+  "opus-4.5": "claude-opus-4-5",
+  "opus-4.5-thinking": "claude-opus-4-5",
+  "opus-4.6": "claude-opus-4-6",
+  "opus-4.6-thinking": "claude-opus-4-6",
 };
 
 const cursorDefaultToCanonical = new Map<string, string>();
@@ -225,11 +200,12 @@ function toCanonicalId(cursorId: string): string | null {
  * Returns the id as-is for unmapped models.
  */
 function toCursorId(canonicalId: string, reasoning?: string): string {
-  const family = MODEL_MAP[canonicalId];
-  if (!family) return canonicalId;
+  const resolved = CLI_ALIASES[canonicalId] ?? canonicalId;
+  const family = MODEL_MAP[resolved] ?? MODEL_MAP[canonicalId];
+  if (!family) return resolved;
   const level = reasoning as ReasoningLevel | undefined;
   const variant = level && family[level];
-  return variant ?? family.default ?? canonicalId;
+  return variant ?? family.default ?? resolved;
 }
 
 // ---------------------------------------------------------------------------
@@ -249,29 +225,94 @@ function inferReasoning(id: string): boolean {
 }
 
 /**
+ * Build a display name for a model id that is not in the static table.
+ * Example: "claude-opus-5-5" → "Claude Opus 5.5".
+ */
+function humanizeModelId(id: string): string {
+  if (id === "default" || id === "auto") return id === "auto" ? "Auto" : "Default";
+  const acronyms = new Set(["gpt", "glm", "cli", "api"]);
+  const tokens = id.split("-");
+  const out: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i]!;
+    if (/^\d+$/.test(t) && i + 1 < tokens.length && /^\d+$/.test(tokens[i + 1]!)) {
+      out.push(`${t}.${tokens[i + 1]}`);
+      i++;
+      continue;
+    }
+    if (acronyms.has(t.toLowerCase())) {
+      out.push(t.toUpperCase());
+    } else if (/^\d/.test(t) || /^v\d/i.test(t) || /^\d+p\d+/i.test(t)) {
+      out.push(t);
+    } else {
+      out.push(t.charAt(0).toUpperCase() + t.slice(1));
+    }
+  }
+  return out.join(" ");
+}
+
+/**
+ * Default context window for a discovered model id.
+ */
+function defaultContextWindow(id: string): number {
+  if (id.startsWith("gemini-")) return 1_000_000;
+  return 200_000;
+}
+
+/**
+ * Default max tokens for a discovered model id.
+ */
+function defaultMaxTokens(id: string): number {
+  if (id.startsWith("gemini-")) return 65_536;
+  if (id.startsWith("claude-")) return 32_000;
+  return 32_768;
+}
+
+/**
  * Parse the text output of `agent models` into a list of model definitions.
  *
- * Expected format (one model per line after the header, before the tip):
- *   <id> - <name>  [(current[, default] | default)]
- *
- * Example lines:
- *   "auto - Auto"
- *   "opus-4.6-thinking - Claude 4.6 Opus (Thinking)  (default)"
- *   "sonnet-4.6 - Claude 4.6 Sonnet  (current)"
+ * Supports both formats:
+ *   Current: "  - model-id" / "  * model-id (default)"
+ *   Legacy:  "model-id - Display Name  [(current|default)]"
  */
 function parseAgentModelsOutput(output: string): CursorModelDef[] {
   const results: CursorModelDef[] = [];
-  // Match lines like: "model-id - Display Name  (optional flags)"
+  // Current CLI format: "  - model-id" or "  * model-id (default)"
+  const bulletRe = /^[*-]\s+([a-zA-Z0-9][a-zA-Z0-9._-]*)(?:\s+\((?:current|default|current,\s*default)\))?$/;
+  // Older format: "model-id - Display Name  (optional flags)"
   const lineRe = /^([a-zA-Z0-9][a-zA-Z0-9._-]*)\s+-\s+(.+?)(?:\s+\((?:current|default|current,\s*default)\))?$/;
 
   for (const line of output.split("\n")) {
     const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith("Available") || trimmed.startsWith("Tip:")) continue;
+    if (
+      !trimmed ||
+      trimmed.startsWith("Available") ||
+      trimmed.startsWith("Tip:") ||
+      trimmed.startsWith("You are") ||
+      trimmed.startsWith("Default model:")
+    ) {
+      continue;
+    }
+
+    const bulletMatch = bulletRe.exec(trimmed);
+    if (bulletMatch) {
+      const id = bulletMatch[1]!.trim();
+      const known = STATIC_MODELS_MAP.get(id);
+      results.push({
+        id,
+        name: known?.name ?? humanizeModelId(id),
+        reasoning: known?.reasoning ?? inferReasoning(id),
+        contextWindow: known?.contextWindow ?? defaultContextWindow(id),
+        maxTokens: known?.maxTokens ?? defaultMaxTokens(id),
+      });
+      continue;
+    }
+
     const match = lineRe.exec(trimmed);
     if (!match) continue;
 
-    const id = match[1].trim();
-    const rawName = match[2].trim();
+    const id = match[1]!.trim();
+    const rawName = match[2]!.trim();
 
     // Use static attributes if available, otherwise infer
     const known = STATIC_MODELS_MAP.get(id);
@@ -279,8 +320,8 @@ function parseAgentModelsOutput(output: string): CursorModelDef[] {
       id,
       name: rawName,
       reasoning: known?.reasoning ?? inferReasoning(id),
-      contextWindow: known?.contextWindow ?? 200000,
-      maxTokens: known?.maxTokens ?? 32768,
+      contextWindow: known?.contextWindow ?? defaultContextWindow(id),
+      maxTokens: known?.maxTokens ?? defaultMaxTokens(id),
     });
   }
   return results;
@@ -523,6 +564,10 @@ function streamCursorCli(
         "--workspace", workspacePath,
         prompt,
       ];
+
+      if (reasoningLevel) {
+        args.splice(args.indexOf(prompt), 0, "--reasoning-effort", reasoningLevel);
+      }
 
       if (process.env["CURSOR_API_KEY"]) {
         args.unshift("--api-key", process.env["CURSOR_API_KEY"]);

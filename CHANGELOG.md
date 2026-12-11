@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.5]
+
+### Changed
+
+- **Model catalog**: Updated the static fallback list to the current `agent models` catalog (57 models), including Claude Opus/Sonnet/Haiku/Fable 5.x, GPT-6 / GPT-5.x, Gemini 4, Grok 4.x, Muse, Kimi, GLM, and DeepSeek.
+- **Model discovery parser**: Accept the current bullet-list `agent models` output (`- id` / `* id (default)`). The previous `id - Name` parser matched zero models on current CLI output.
+- **Aliases**: Legacy short ids (`auto`, `sonnet-4.5`, `opus-4.6`, …) still resolve when selected, but are not listed as separate catalog entries.
+- **Reasoning**: Forward Pi reasoning level to the CLI via `--reasoning-effort`.
+
 ## [0.1.2]
 
 ### Added
